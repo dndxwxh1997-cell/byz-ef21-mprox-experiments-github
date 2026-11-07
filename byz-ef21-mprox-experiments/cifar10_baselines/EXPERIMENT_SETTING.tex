@@ -1,0 +1,40 @@
+% This is a settings/caption draft, not a statement that training has run.
+We compare BR-CSGD, BR-DIANA, Byz-VR-MARINA, Byz-EF21-SGDM, and
+Byz-EF21-MPROX on CIFAR-10 using a CIFAR ResNet-20 model. All 50,000
+training examples are allocated through a balanced, disjoint IID partition
+to 20 clients, of which 9 are Byzantine; the test set contains 10,000 images.
+We use RFA and CWTM under SF, IPM, LF, and ALIE, and three paired random
+seeds (42, 43, and 44). Each run lasts 1,000 communication rounds with
+minibatch size 10. BR-CSGD, BR-DIANA, and Byz-VR-MARINA use the unbiased
+Rand-$k$ compressor, while the two EF21 methods use unscaled Top-$k$,
+with $k=\lfloor0.1d\rfloor$. Learning rates follow the original comparison
+implementation: 0.005 for the first three methods and 0.01 for the EF21
+methods. We retain the original implementations' regularization updates:
+BR-CSGD and BR-DIANA omit the regularizer in their comparison-specific
+server updates, MARINA and SGDM use an $\ell_1$ subgradient, and MPROX
+uses the $\ell_1$ proximal map with $\lambda=10^{-4}$. Consequently,
+these implementations do not all optimize the same regularized objective.
+LF retains the original negative-honest-message-mean proxy.
+Training gradients use batch statistics with restored BatchNorm running
+buffers; inference buffers are recalibrated on a fixed set of 1,024 honest
+training images before evaluation. This calibration is an offline benchmark
+evaluation assumption.
+Curves and final checkpoints use the iterates through $x_T$; the legacy
+post-training random-iterate selection is not invoked by this evaluation loop.
+
+% Accuracy versus rounds caption:
+Test accuracy of five methods on CIFAR-10 with ResNet-20 under two robust
+aggregation rules (RFA and CWTM) and four Byzantine attacks (SF, IPM, LF,
+and ALIE). Curves show means over three paired random seeds, and shaded
+regions show sample standard deviations.
+
+% Accuracy versus communication caption:
+Test accuracy versus cumulative average uplink communication,
+$B_T=\frac{1}{n}\sum_{t=1}^{T}\sum_{i\in\mathcal A_t}b_{t,i}$,
+for the same experiment. Communication includes Byzantine uploads and
+excludes initialization and downlink. Values use a declared lossless
+FP32 sparse/dense payload model, rather than measured network traffic.
+The original MARINA implementation uploads its complete accumulated
+estimator even on Rand-$k$ recurrence branches; its payload is counted
+accordingly. Horizontal coordinates are the mean $B_T$ across seeds
+at matching evaluation rounds; no common-budget interpolation is applied.

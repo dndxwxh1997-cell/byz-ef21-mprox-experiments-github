@@ -1,0 +1,20 @@
+{
+  "schema": "github_release_source_manifest_v1",
+  "files_sha256": {
+    "check_source.py": "2eb1b1cd721fd210acd98ebecc97d858f1ef1fa744a14107f4d9a919fe4993d4",
+    "communication.py": "3041ade735ee8d30946cbfecd3e69ff99b6dde4b0b09d892e8b3644c94f1a503",
+    "core.py": "bdd7a48192132346980cd71df7dcf84feaf901f6e904514ba8c6e566f4433c5a",
+    "data.py": "0658bedb1d8ed6b5fe8b7a8fce8b360afdfa2141ccafafe38f710517b404814c",
+    "DATA_MANIFEST.json": "9fd2fda75037410619ec09e872347ae940f3dbaac29252312f5477da0df65a6a",
+    "EXPERIMENT_SETTING.tex": "dad136a4a9dd6a61cc1ddafcd9c0a39ca4dfa9a1f5b07c304f37ce8e92aa8332",
+    "model_cnn.py": "57b0c44cafd52edbfaebf411671c11f9603ede2ae0cbab416cc8140a882deee3",
+    "plan.py": "684e98aa1c92930fc82d5b501d836127aa156863417f21991e8a1b96f19a63e6",
+    "plot_results.py": "db86af259b24db6f7bd0a45d81941fd3478f648981cfe4c9d5d7fb85b7d6e4e2",
+    "README.md": "bcdd114f03e7b61e24658a7396cb45b0f795c1a25d8ff58a897979ea828e913e",
+    "reference_partition.json": "089a867bfe5325461e529bf36ac4df32f7d81ea398aec877434bd800dd969d60",
+    "requirements.txt": "25000354d876fdca476c9b0103470076c2ad02d4557423d200beda4703dfd52a",
+    "run_all.sh": "dc6bf3437712666841507c47889c7f276dc4994f0e70bbe7461b28a713a3f110",
+    "run_experiments.py": "9503df14840e95a99606488e2e367f1ae7b63208aec2bcb7f688470d6c595beb",
+    "runtime.py": "aa2750e889224812d43024328b92f9fb7f18d751dca6905db0c55b60623fd606"
+  }
+}

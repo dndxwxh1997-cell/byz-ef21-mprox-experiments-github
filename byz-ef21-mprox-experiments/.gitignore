@@ -1,0 +1,46 @@
+# Python caches and local environments
+**/__pycache__/
+*.py[cod]
+**/.cache/
+/.dataset_cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+**/env/
+**/py39_env/
+
+# Editor and operating-system files
+**/.idea/
+**/.vscode/
+**/.DS_Store
+**/Thumbs.db
+
+# Downloaded datasets. Dataset loader modules remain tracked.
+**/data/
+**/datasets/*/
+*.gz
+*.zip
+*.tar
+*.tgz
+*.7z
+
+# Generated experiment output
+**/results/
+**/runs/
+**/runs_*/
+**/figures/
+**/pretrain/
+**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.log
+*.out
+**/.run.lock
+*.tmp
+
+# JSON reference partitions and experiment configurations remain tracked.

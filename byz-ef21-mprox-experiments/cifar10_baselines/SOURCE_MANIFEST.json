@@ -1,0 +1,26 @@
+{
+  "schema": "github_release_source_manifest_v1",
+  "files_sha256": {
+    "baseline_core.py": "dc0454f1e72214b119db35791fb12c3cc03daf06ac519e8c4da50fc2bec63e21",
+    "check_source.py": "91edfb22be36075a1b9dce48274a3ff206289b21d93ae716d4322a9c63934198",
+    "communication.py": "3041ade735ee8d30946cbfecd3e69ff99b6dde4b0b09d892e8b3644c94f1a503",
+    "core.py": "7a5240e474d1112f7261e09910a3dac129da80b248742c9c8e3efe291d25101d",
+    "data_bn.py": "2291a59e332c28c6aca3c49cfdd969db78e6dfb8a0a2d977bb8f6a9e8e46122b",
+    "EXPERIMENT_SETTING.tex": "a18ef51bfbcb32a76391234c0833c6295a7a00e94906e223c3a29bcec117ecea",
+    "model_resnet20.py": "29c155e3687179d5fda833ad1975bfd645bdf87eb88bf2f6b6edcda0add0dfa1",
+    "original_sources/BR_CSGD.py": "c821d8c0aef4f54cb3b608e0800484d64a55162a972b20e625c3592b4999df7f",
+    "original_sources/BR_DIANA.py": "7f3b43e83f5b2158d1f87e81aeac3a164ac8a8729af0c1936f3e55f5b17c1c3e",
+    "original_sources/ByzEF21_SGDM.py": "fc91b76465d01af277b86582a209f673ef0370d6de85cfdd34bd7804bb4ac2f1",
+    "original_sources/ByzEF21MProx.py": "7dd2984a53ff62527a97a90761e75912ef8ef3e0f4970f6bb33e3524199d04f7",
+    "original_sources/ByzVR_MARINA.py": "acdbe4ae48bebe3fa7c4e4d57b71392f90c1a4dbdc799655da9a51f1fcb5c240",
+    "original_sources/train_comparison.py": "37ce5c519d79cd1e1a7d5476901e6cabcde7ea8c0484bf79110c18fd9cc24126",
+    "plot_results.py": "1e6e57b29602f4537543dd38c8b910fd39fc885cd5091d0458669ce1cdc7a2c5",
+    "README.md": "5ca145ff0fac9b1a987d1b3a2d8632a36ceb448ee3740cb2d5eb46f9311594da",
+    "requirements.txt": "6af35fbaa46d662fa1ffc7d5b2fd7d22f15395b42f01ce3371f115ad0b6ec0f3",
+    "run_all.sh": "1d5ab868199be880880cae8512144b1a50e2a92e86bbd2307fa8a265fc1708be",
+    "run_experiments.py": "5a991863e72049e543d0f0b283d8e11163cce6ca1821df3391f96437014a0e56",
+    "tests/test_engine_contract.py": "c095efc648c1355e3378d9eb8e40101fbfe7acffbce0874802dcfc5ad0414ec1",
+    "tests/test_original_server_equivalence.py": "c6433c071226875af5706c4f180d118d76cfaa062239541a620171159f7bc683",
+    "tests/test_runner_contract.py": "1e5af2733746208d76abde860c747e7940be22f05830dabb7d9e56cfaceeac67"
+  }
+}

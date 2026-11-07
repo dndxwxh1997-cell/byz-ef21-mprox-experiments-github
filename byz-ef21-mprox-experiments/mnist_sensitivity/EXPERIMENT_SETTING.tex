@@ -1,0 +1,72 @@
+% Settings and captions only. This package has not been run at delivery.
+We conduct five one-factor sensitivity studies of Byz-EF21-MPROX on the
+original MNIST CNN task using RFA and IPM. Unless varied, we use $n=20$
+clients, $f=9$ Byzantine clients, 1,000 communication rounds, minibatch size
+10, step size $0.01$, STORM parameter $\beta=0.1$, $\ell_1$ coefficient
+$\lambda=10^{-4}$, and unscaled Top-$k$ with $k=\lfloor0.1d\rfloor$.
+The three paired training seeds are 42, 43, and 44. The model and
+preprocessing match the original experiment: MNIST images are resized to
+$32\times32$ using PIL bilinear interpolation and converted to tensors;
+the two-convolution CNN has 268,362 trainable parameters and no BatchNorm.
+To reproduce the saved original protocol, training uses the first 10,000
+MNIST training examples and evaluation uses the first 1,000 test examples,
+although the full original MNIST files are supplied in the offline package.
+
+We vary $f\in\{0,5,9\}$, compression ratio
+$k/d\in\{0.05,0.10,0.20\}$, regularization coefficient
+$\lambda\in\{10^{-5},10^{-4},10^{-3}\}$, and minibatch size
+$b\in\{5,10,50\}$ separately. These four studies reuse the identical
+saved client partition and share a single reference configuration.
+The saved partition independently samples 500 examples per client and
+allows overlap between clients.
+
+The heterogeneity study uses a separate matched set of balanced,
+non-overlapping partitions: IID and label-Dirichlet-guided allocations
+with $\alpha\in\{1,0.1\}$. Each client receives exactly 500 examples
+and all 10,000 training examples are allocated. For each class, initial
+client weights follow $\operatorname{Dirichlet}(\alpha\mathbf1_{20})$;
+iterative proportional fitting and deterministic integer allocation then
+enforce equal client sizes and the observed class totals. The balancing
+constraints adjust the initial Dirichlet proportions. Client label
+histograms and empirical heterogeneity statistics are retained. The
+heterogeneity panel uses its matched IID control rather than the legacy
+overlapping reference partition.
+
+There are 12 distinct configurations and 36 runs in total; reference
+points shared across panels are not retrained. No hyperparameter tuning
+or early stopping is performed. Test accuracy is evaluated at round 0,
+every 10 rounds, and the final round. For a common diagnostic across
+Byzantine ratios and partitions, training CE is evaluated on the fixed
+10,000-example training pool; the logged composite objective adds the
+corresponding $\lambda\lVert x\rVert_1$.
+This pooled diagnostic is not asserted to be the exact mean honest-client
+empirical objective of the overlapping legacy partition. Objective values associated
+with different $\lambda$ are not ranked as if they defined the same
+optimization problem. We also retain parameter sparsity, processed
+gradient samples, runtime, and the final model $x_T$.
+
+Communication is reported as
+$B_T=\frac1n\sum_{t=1}^{T}\sum_{i\in\mathcal A_t}b_{t,i}$,
+including Byzantine uploads and sparse coordinate indices. FP32 values
+and indices use 32 bits each, with a lossless sparse/dense encoding
+choosing $\min\{64\operatorname{nnz}(m),32d\}$ bits per uploaded
+message. Messages are counted after the attack. Initialization and
+downlink are excluded from $B_T$ and initialization is stored separately.
+This is a declared logical payload model rather than measured network
+traffic. Communication plots pair the same evaluated rounds across seeds
+and do not interpolate to common budgets.
+
+% Main sensitivity figure caption:
+Sensitivity of Byz-EF21-MPROX on MNIST to the Byzantine ratio, Top-$k$
+compression ratio, $\ell_1$ regularization coefficient, minibatch size,
+and label heterogeneity under RFA and IPM. Points show final test
+accuracy averaged over three paired random seeds; error bars indicate
+one sample standard deviation. Only the displayed factor changes within
+each study. The heterogeneity panel uses its separate matched balanced
+IID control.
+
+% Supplementary trajectory caption:
+Test accuracy versus communication rounds and cumulative average uplink
+communication for the sensitivity studies. Curves show means over
+three paired seeds, and shaded regions show one sample standard
+deviation. No smoothing or common-budget interpolation is applied.

@@ -1,0 +1,80 @@
+\paragraph{Experimental setting.}
+The benchmark is configured for CIFAR-10 with 50{,}000 training images,
+10{,}000 test images, and a CIFAR-style ResNet-20 with Option~A shortcuts.
+Images retain their native RGB $32\times32$ resolution and use
+\texttt{ToTensor} without augmentation or normalization.
+A seeded permutation (partition seed $42$) allocates all training examples
+to $n=20$ clients in balanced, mutually exclusive IID subsets of 2{,}500
+examples; the first $f=9$ clients are Byzantine. This is a new CIFAR-10
+partition, not the overlapping MNIST allocation used previously.
+All eight RFA/CWTM--SF/IPM/LF/ALIE combinations use the same partition,
+calibration indices, and five paired seeds $42$--$46$ for model initialization
+and client minibatch streams. Each combination compares full
+Byz-EF21-MPROX, the original-SGDM Polyak variant
+($v^{t+1}=0.1v^t+0.9\nabla f(x^{t+1};\xi^t)$), an $\ell_1$-subgradient
+update in place of the proximal step, and direct Top-$k$-compressed STORM
+uploads in place of EF21 difference compression and accumulated recovery.
+The shared defaults are 1{,}000 rounds, batch size $10$, step size $0.01$,
+$\beta=0.1$, $\lambda=10^{-4}$, and unscaled Top-$k$ compression with
+$k=\lfloor0.1d\rfloor=26{,}972$ for $d=269{,}722$ parameters.
+No variant-specific tuning is performed. LF retains the original
+negative-honest-message-mean proxy; training labels are unchanged.
+
+\paragraph{BatchNorm and objective evaluation.}
+Training gradients use standard train-mode BatchNorm (BN) batch statistics
+and trainable affine parameters. Each gradient call restores BN running
+buffers afterwards, preventing STORM's two forwards from introducing
+additional persistent BN-state updates relative to Polyak's one forward.
+For each evaluation, an independent copy of the global model resets and
+recalibrates BN on the same 1{,}024 honest training images
+(calibration seed $424242$, batch size $128$), then evaluates in inference
+mode. This is an offline benchmark evaluator with access to these training
+images, not a claim of data-free server calibration. No test image is used
+for calibration, and calibrated buffers never return to training.
+All four variants retain the same cross-entropy loss and
+$\lambda\|x\|_1$ regularizer, including biases and BN affine parameters.
+The reported objective is calibrated inference-model cross-entropy on the
+27{,}500 honest training examples plus that same $\ell_1$ penalty.
+It is not used as an exact full-gradient reference for the train-BN
+stochastic oracle.
+
+\paragraph{Communication and accuracy targets.}
+The primary communication metric is the prescribed average cumulative
+uplink payload per total client:
+\[
+ B_T=\frac{1}{n}\sum_{t=1}^{T}\sum_{i\in\mathcal A_t}b_{t,i},
+ \qquad B_0=0.
+\]
+Here $\mathcal A_t$ contains all 20 uploading clients, including Byzantine
+clients. Under the default lossless payload model, a post-attack message
+with $s$ nonzero coordinates costs
+$b_{t,i}=\min\{64s,32d\}$ bits: FP32 values and 32-bit indices in sparse
+form, or FP32 values in dense form. Message framing and network overhead
+are excluded. Initialization communication is recorded separately;
+initialization, downlink traffic, and BN calibration buffers are excluded
+from $B_T$. These are estimated logical payloads, not measured network
+traffic. Figure axes may use decimal Mbit/client, $B_T/10^6$.
+Accuracy is evaluated every ten rounds and at the final round.
+For each requested accuracy target, the code records its first observed
+crossing, the corresponding $B_T$, and elapsed time without interpolation
+or early stopping. Unreached targets remain right-censored.
+Time-to-accuracy is sampled immediately after BN calibration and test
+evaluation finish, before the current training-objective evaluation. It
+includes per-run initialization, training, and all previously completed
+evaluation overhead. A separate complete-evaluation wall time also includes
+the current training-objective computation. Shared dataset preparation is
+excluded, and numerical-update time is retained separately. Timings describe
+the sequential simulator, not physical distributed-network latency.
+
+\paragraph{Figure caption.}
+Component ablations of Byz-EF21-MPROX on the nonconvex
+$\ell_1$-regularized CIFAR-10 ResNet-20 task under RFA/CWTM aggregation
+and SF/IPM/LF/ALIE attacks, with 20 clients including 9 Byzantine clients.
+The four curves compare the full method with the Polyak, proximal, and
+EF21 ablations at identical hyperparameters and a 10\% Top-$k$ ratio.
+Curves show the mean over five paired seeds, with one sample standard
+deviation as shading. Accuracy is plotted against communication round or
+the prescribed $B_T$; communication plots align observations at the same
+evaluated round and show their cross-seed mean $B_T$ without interpolation.
+BN uses the common offline training-image calibration protocol described
+above. LF denotes the original message proxy.
